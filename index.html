@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Dashboard</title>
+
+    <style>
+        body{
+            background-color: bisque;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1{
+            background-color: black;
+            color: blanchedalmond;
+            text-align: center;
+            padding: 15px;
+            margin: 0;
+        }
+
+        .container{
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 10px;
+        }
+
+        .table-box{
+            width: 70%;
+        }
+
+        table{
+            background-color: rgb(63, 35, 2);
+            padding: 0.05%;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        td{
+            background-color: rgb(25, 96, 1);
+            color: rgb(227, 226, 231);
+            padding: 15                 px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        th{
+            padding: 15px;
+            border-radius: 5px;
+            background-color: aqua;
+            color: brown;
+            text-align: center;
+        }
+
+        .camera-box{
+            width: 40%;
+        }
+
+        img{
+            display: block;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1><b>IoT SECURITY AND SURVEILLANCE SYSTEM</b></h1>
+
+    <div class="container">
+
+        <div class="camera-box">
+            <img src="http://192.168.137.17:81/stream">
+        </div>
+
+        <div class="table-box">
+            <table border="1">
+                <tr>
+                    <th>ID</th>
+                    <th>Distance</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                </tr>
+
+                <tr>
+                    <td id="id"></td>
+                    <td id="distance"></td>
+                    <td id="status"></td>
+                    <td id="time"></td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+    async function isma() {
+
+        let message = await fetch("index.php")
+        .then(data => data.json());
+
+        console.log(message);
+
+        document.getElementById("id").innerHTML = message.id;
+        document.getElementById("distance").innerHTML = message.distance;
+        document.getElementById("status").innerHTML = message.status;
+        document.getElementById("time").innerHTML = message.time;
+    }
+
+    setInterval(() => {
+        isma();
+    }, 200);
+</script>
+
+</html>
